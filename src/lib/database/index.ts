@@ -15,7 +15,8 @@ export async function getDatabase(): Promise<IDatabase> {
   }
 
   if (isTauriEnvironment()) {
-    databaseInstance = new SqlJsDatabase()
+    const { TauriDatabase } = await import('./tauri-db')
+    databaseInstance = new TauriDatabase()
   } else {
     databaseInstance = new SqlJsDatabase()
   }
